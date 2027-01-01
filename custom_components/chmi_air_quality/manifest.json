@@ -1,6 +1,7 @@
 {
   "domain": "chmi_air_quality",
   "name": "ČHMÚ Kvalita ovzduší",
+  "categories": ["weather_alerts.air_quality_pollen"],
   "codeowners": ["@impello-msoukup"],
   "config_flow": true,
   "documentation": "https://github.com/impello-msoukup/ha-air-quality-cz",
