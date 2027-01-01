@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Výběr měřicích stanic",
+        "description": "Stanice jsou seřazené podle vzdálenosti od domova. U každé je uvedeno, které látky měří.",
+        "data": {
+          "stations": "Stanice"
+        },
+        "data_description": {
+          "stations": "Vyberte jednu nebo více stanic."
+        }
+      },
+      "reconfigure": {
+        "title": "Změna měřicích stanic",
+        "description": "Stanice, které ze seznamu odeberete, se z Home Assistantu odstraní i se svými senzory.",
+        "data": {
+          "stations": "Stanice"
+        },
+        "data_description": {
+          "stations": "Vyberte jednu nebo více stanic."
+        }
+      }
+    },
+    "error": {
+      "no_station": "Vyberte alespoň jednu stanici."
+    },
+    "abort": {
+      "cannot_connect": "Server ČHMÚ není dostupný. Zkuste to prosím později.",
+      "invalid_data": "ČHMÚ poslal seznam stanic v neočekávaném formátu.",
+      "reconfigure_successful": "Výběr stanic byl změněn.",
+      "single_instance_allowed": "Integrace už je přidaná. Stanice změníte přes volbu Přenastavit."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "index": {
+        "name": "Index kvality ovzduší",
+        "state": {
+          "1a": "1A – velmi dobrá až dobrá",
+          "1b": "1B – velmi dobrá až dobrá",
+          "2a": "2A – přijatelná",
+          "2b": "2B – přijatelná",
+          "3a": "3A – zhoršená až špatná",
+          "3b": "3B – zhoršená až špatná"
+        }
+      },
+      "pm10": {
+        "name": "Částice PM10"
+      },
+      "pm25": {
+        "name": "Jemné částice PM2,5"
+      },
+      "no2": {
+        "name": "Oxid dusičitý (NO₂)"
+      },
+      "o3": {
+        "name": "Přízemní ozon (O₃)"
+      },
+      "so2": {
+        "name": "Oxid siřičitý (SO₂)"
+      },
+      "co": {
+        "name": "Oxid uhelnatý (CO)"
+      },
+      "nox": {
+        "name": "Oxidy dusíku (NOₓ)"
+      },
+      "measured_at": {
+        "name": "Čas měření"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Data ČHMÚ se nepodařilo načíst: {error}"
+    }
+  }
+}

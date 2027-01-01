@@ -1,0 +1,8 @@
+{
+  "entity": {
+    "sensor": {
+      "index": { "default": "mdi:air-filter" },
+      "nox": { "default": "mdi:molecule" }
+    }
+  }
+}

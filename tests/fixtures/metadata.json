@@ -1,0 +1,346 @@
+{
+  "datumVytvoreni": "2026-12-27T06:06:55.000Z",
+  "data": {
+    "Localities": [
+      {
+        "LocalityCode": "ARIE",
+        "Name": "Praha 2-Riegrovy sady",
+        "Active": true,
+        "Localization": {
+          "LatAsNumber": 50.08148193359375,
+          "LonAsNumber": 14.442691802978516
+        },
+        "MeasuringPrograms": [
+          {
+            "Code": "ARIEA",
+            "Measurements": [
+              {
+                "IdRegistration": 40257,
+                "ComponentCode": "SO2",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2004-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 40259,
+                "ComponentCode": "NO2",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2004-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 40260,
+                "ComponentCode": "NOx",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2004-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 848786,
+                "ComponentCode": "O3",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2010-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 867322,
+                "ComponentCode": "PM2_5",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2011-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 40261,
+                "ComponentCode": "PM10",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2004-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1648829,
+                "ComponentCode": "INDX",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2019-01-01T00:00:00.000Z",
+                "DateTo": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "LocalityCode": "LUHL",
+        "Name": "Uhelná",
+        "Active": true,
+        "Localization": {
+          "LatAsNumber": 50.866233825683594,
+          "LonAsNumber": 14.902449607849121
+        },
+        "MeasuringPrograms": [
+          {
+            "Code": "LUHLA",
+            "Measurements": [
+              {
+                "IdRegistration": 1659405,
+                "ComponentCode": "PM2_5",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2020-10-23T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1659400,
+                "ComponentCode": "PM10",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2020-10-23T00:00:00.000Z",
+                "DateTo": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "LocalityCode": "HPLO",
+        "Name": "Polom",
+        "Active": true,
+        "Localization": {
+          "LatAsNumber": 50.350563049316406,
+          "LonAsNumber": 16.32272720336914
+        },
+        "MeasuringPrograms": [
+          {
+            "Code": "HPLOA",
+            "Measurements": [
+              {
+                "IdRegistration": 1636281,
+                "ComponentCode": "SO2",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2019-12-18T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1101832,
+                "ComponentCode": "NO2",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2013-10-29T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1101836,
+                "ComponentCode": "NOx",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2013-10-29T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1101840,
+                "ComponentCode": "O3",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2013-10-29T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1101844,
+                "ComponentCode": "PM10",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2013-10-29T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1648664,
+                "ComponentCode": "INDX",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2019-01-01T00:00:00.000Z",
+                "DateTo": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "LocalityCode": "PPLX",
+        "Name": "Plzeň-Slovany",
+        "Active": true,
+        "Localization": {
+          "LatAsNumber": 49.732444763183594,
+          "LonAsNumber": 13.402313232421875
+        },
+        "MeasuringPrograms": [
+          {
+            "Code": "PPLXA",
+            "Measurements": [
+              {
+                "IdRegistration": 2180947,
+                "ComponentCode": "SO2",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2025-04-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2180919,
+                "ComponentCode": "NO2",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2025-04-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2180923,
+                "ComponentCode": "NOx",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2025-04-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2180883,
+                "ComponentCode": "CO",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2025-04-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2181056,
+                "ComponentCode": "O3",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2023-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2180935,
+                "ComponentCode": "O3",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2025-04-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2180943,
+                "ComponentCode": "PM2_5",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2025-04-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2180939,
+                "ComponentCode": "PM10",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2025-04-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2209091,
+                "ComponentCode": "SO2",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2025-01-01T00:00:00.000Z",
+                "DateTo": "2025-12-31T23:59:59.000Z"
+              },
+              {
+                "IdRegistration": 2181003,
+                "ComponentCode": "NO2",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2025-01-01T00:00:00.000Z",
+                "DateTo": "2025-12-31T23:59:59.000Z"
+              },
+              {
+                "IdRegistration": 2181012,
+                "ComponentCode": "NOx",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2025-01-01T00:00:00.000Z",
+                "DateTo": "2025-12-31T23:59:59.000Z"
+              },
+              {
+                "IdRegistration": 2181052,
+                "ComponentCode": "CO",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2025-01-01T00:00:00.000Z",
+                "DateTo": "2025-12-31T23:59:59.000Z"
+              },
+              {
+                "IdRegistration": 2181020,
+                "ComponentCode": "PM2_5",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2025-01-01T00:00:00.000Z",
+                "DateTo": "2025-12-31T23:59:59.000Z"
+              },
+              {
+                "IdRegistration": 2181016,
+                "ComponentCode": "PM10",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2025-01-01T00:00:00.000Z",
+                "DateTo": "2025-12-31T23:59:59.000Z"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "LocalityCode": "TOPO",
+        "Name": "Ostrava-Poruba ČHMÚ",
+        "Active": true,
+        "Localization": {
+          "LatAsNumber": 49.825294494628906,
+          "LonAsNumber": 18.15927505493164
+        },
+        "MeasuringPrograms": [
+          {
+            "Code": "TOPOA",
+            "Measurements": [
+              {
+                "IdRegistration": 1022058,
+                "ComponentCode": "SO2",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2013-01-15T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1022070,
+                "ComponentCode": "NO2",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2013-01-15T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1022074,
+                "ComponentCode": "NOx",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2013-01-15T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2545189,
+                "ComponentCode": "CO",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2027-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 2545200,
+                "ComponentCode": "O3",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2027-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1845613,
+                "ComponentCode": "PM2_5",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2024-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1555918,
+                "ComponentCode": "PM10",
+                "HasRealTimeData": "Ano",
+                "DateFrom": "2019-01-01T00:00:00.000Z",
+                "DateTo": null
+              },
+              {
+                "IdRegistration": 1648568,
+                "ComponentCode": "INDX",
+                "HasRealTimeData": "Ne",
+                "DateFrom": "2019-01-01T00:00:00.000Z",
+                "DateTo": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

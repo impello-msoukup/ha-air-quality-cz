@@ -1,0 +1,23 @@
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["ASYNC", "B", "D", "E", "F", "I", "PL", "RUF", "SIM", "UP", "W"]
+ignore = [
+    "D203",    # conflicts with D211
+    "D213",    # conflicts with D212
+    "PLR0913", # tests need more fixtures
+    "PLR0917", # tests need more fixtures
+    "PLR2004", # expected values in tests
+    "RUF001",  # the unit uses the same character as Home Assistant
+]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components"]
+combine-as-imports = true
+split-on-trailing-comma = false

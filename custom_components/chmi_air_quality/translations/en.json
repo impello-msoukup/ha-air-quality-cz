@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select monitoring stations",
+        "description": "Stations are sorted by distance from your home. Each one lists the pollutants it measures.",
+        "data": {
+          "stations": "Stations"
+        },
+        "data_description": {
+          "stations": "Select one or more stations."
+        }
+      },
+      "reconfigure": {
+        "title": "Change monitoring stations",
+        "description": "Stations you remove from the list are deleted from Home Assistant together with their sensors.",
+        "data": {
+          "stations": "Stations"
+        },
+        "data_description": {
+          "stations": "Select one or more stations."
+        }
+      }
+    },
+    "error": {
+      "no_station": "Select at least one station."
+    },
+    "abort": {
+      "cannot_connect": "The ČHMÚ server is not available. Please try again later.",
+      "invalid_data": "ČHMÚ returned the list of stations in an unexpected format.",
+      "reconfigure_successful": "The selection of stations was changed.",
+      "single_instance_allowed": "The integration is already added. Use Reconfigure to change the stations."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "index": {
+        "name": "Air quality index",
+        "state": {
+          "1a": "1A – very good to good",
+          "1b": "1B – very good to good",
+          "2a": "2A – acceptable",
+          "2b": "2B – acceptable",
+          "3a": "3A – degraded to poor",
+          "3b": "3B – degraded to poor"
+        }
+      },
+      "pm10": {
+        "name": "PM10 particles"
+      },
+      "pm25": {
+        "name": "PM2.5 fine particles"
+      },
+      "no2": {
+        "name": "Nitrogen dioxide (NO₂)"
+      },
+      "o3": {
+        "name": "Ground-level ozone (O₃)"
+      },
+      "so2": {
+        "name": "Sulphur dioxide (SO₂)"
+      },
+      "co": {
+        "name": "Carbon monoxide (CO)"
+      },
+      "nox": {
+        "name": "Nitrogen oxides (NOₓ)"
+      },
+      "measured_at": {
+        "name": "Measurement time"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Could not load the ČHMÚ data: {error}"
+    }
+  }
+}
