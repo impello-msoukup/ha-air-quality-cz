@@ -148,8 +148,11 @@ class ChmiSensor(CoordinatorEntity[ChmiCoordinator], SensorEntity):
 
     @property
     def available(self) -> bool:
-        """Return False when ČHMÚ no longer publishes the station."""
-        return super().available and self.station_code in self.coordinator.data
+        """Return False during an outage or when the station is no longer published."""
+        return (
+            self.coordinator.has_current_data
+            and self.station_code in self.coordinator.data
+        )
 
     @property
     def native_value(self) -> str | float | datetime | None:

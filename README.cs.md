@@ -58,7 +58,7 @@ Koncentrace jsou hodinové průměry. Počty stanic platí k 1. 1. 2027.
 | Stav | Co znamená |
 | --- | --- |
 | Neznámý | ČHMÚ pro tuto hodinu nemá platnou hodnotu, například kvůli poruše přístroje. U indexu jde o neúplná data. |
-| Nedostupný | Server ČHMÚ neodpovídá, nebo ČHMÚ stanici přestal zveřejňovat. |
+| Nedostupný | Server ČHMÚ neodpovídá ani po třech opakováních, nebo ČHMÚ stanici přestal zveřejňovat. |
 
 ### Příklad automatizace
 
@@ -80,6 +80,8 @@ actions:
 ## Jak často se data čtou
 
 ČHMÚ zveřejňuje nové hodnoty asi 30 minut po skončení každé hodiny. Integrace se každých 15 minut zeptá, zda se soubor změnil, a stáhne ho jen v tom případě, zpravidla jednou za hodinu. Jeden soubor platí pro všechny stanice, na jejich počtu proto nezáleží. Seznam stanic se obnovuje jednou denně.
+
+Když se čtení hodnot nepovede, zopakuje se až třikrát: po 1 minutě, potom po dalších 2 minutách a po dalších 3 minutách. Pokud to nepomůže, integrace to zkusí znovu v běžném intervalu 15 minut. Během opakování senzory drží poslední hodnoty. Nedostupné jsou až po neúspěchu třetího opakování, a to do prvního úspěšného čtení.
 
 ## Známá omezení
 

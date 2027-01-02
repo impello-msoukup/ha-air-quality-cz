@@ -58,7 +58,7 @@ Concentrations are hourly averages. The number of stations is as of 1 January 20
 | State | Meaning |
 | --- | --- |
 | Unknown | ČHMÚ has no valid value for this hour, for example because of a device fault. For the index, the data are incomplete. |
-| Unavailable | The ČHMÚ server does not respond, or ČHMÚ no longer publishes the station. |
+| Unavailable | The ČHMÚ server does not respond even after three retries, or ČHMÚ no longer publishes the station. |
 
 ### Automation example
 
@@ -80,6 +80,8 @@ actions:
 ## How often data is read
 
 ČHMÚ publishes new values about 30 minutes after the end of each hour. The integration asks every 15 minutes whether the file has changed and downloads it only if it has, usually once an hour. One file covers all stations, so their number does not matter. The list of stations is refreshed once a day.
+
+If reading the values fails, it is repeated up to three times: after 1 minute, then after another 2 minutes and another 3 minutes. If that does not help, the integration tries again at the regular interval of 15 minutes. During the retries the sensors keep their last values. They become unavailable only after the third retry fails, and stay so until a read succeeds.
 
 ## Known limitations
 

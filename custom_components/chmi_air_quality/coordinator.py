@@ -10,7 +10,13 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.util import dt as dt_util
 
 from .api import ChmiAirQualityClient, ChmiError, Station, StationData, get_station_data
-from .const import CONF_STATIONS, DOMAIN, SCAN_INTERVAL, STATIONS_REFRESH_INTERVAL
+from .const import (
+    CONF_STATIONS,
+    DOMAIN,
+    RETRY_DELAYS,
+    SCAN_INTERVAL,
+    STATIONS_REFRESH_INTERVAL,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -35,6 +41,8 @@ class ChmiCoordinator(DataUpdateCoordinator[dict[str, StationData]]):
         self._stations: dict[str, Station] = {}
         self._stations_updated: datetime | None = None
         self._missing: set[str] = set()
+        self._retries = 0
+        self._outage = False
 
     async def _async_update_data(self) -> dict[str, StationData]:
         """Return the latest data of the selected stations by station code."""
@@ -46,7 +54,10 @@ class ChmiCoordinator(DataUpdateCoordinator[dict[str, StationData]]):
                 translation_domain=DOMAIN,
                 translation_key="update_failed",
                 translation_placeholders={"error": str(err)},
+                retry_after=self._next_retry(),
             ) from err
+        self._retries = 0
+        self._outage = False
 
         selected: list[str] = self.config_entry.data[CONF_STATIONS]
         self._log_missing({code for code in selected if code not in self._stations})
@@ -55,6 +66,26 @@ class ChmiCoordinator(DataUpdateCoordinator[dict[str, StationData]]):
             for code in selected
             if code in self._stations
         }
+
+    @property
+    def has_current_data(self) -> bool:
+        """Return True until an update and all its retries fail."""
+        return self.last_update_success or (self._retries > 0 and not self._outage)
+
+    def _next_retry(self) -> float | None:
+        """Return the seconds to the next retry, or None for the regular interval."""
+        # Home Assistant itself repeats a setup that failed.
+        if self.data is None:
+            return None
+        if self._retries == len(RETRY_DELAYS):
+            self._retries = 0
+            self._outage = True
+            # Home Assistant tells the entities only about the first failure.
+            self.async_update_listeners()
+            return None
+        delay = RETRY_DELAYS[self._retries]
+        self._retries += 1
+        return delay.total_seconds()
 
     async def _async_update_stations(self) -> None:
         """Refresh the list of stations once a day."""
