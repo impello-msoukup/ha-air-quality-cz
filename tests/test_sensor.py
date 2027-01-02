@@ -18,7 +18,7 @@ from pytest_homeassistant_custom_component.common import (
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
 
 from custom_components.chmi_air_quality.api import MEASUREMENTS_URL, STATIONS_URL
-from custom_components.chmi_air_quality.const import DOMAIN, SCAN_INTERVAL
+from custom_components.chmi_air_quality.const import DOMAIN, RETRY_DELAYS, SCAN_INTERVAL
 from custom_components.chmi_air_quality.sensor import INDEX_LEVELS, SENSORS
 
 COMPONENT = Path(__file__).parent.parent / "custom_components" / DOMAIN
@@ -119,17 +119,76 @@ async def test_outage_and_recovery(
     measurements_csv: str,
     freezer: FrozenDateTimeFactory,
 ) -> None:
-    """Sensors are unavailable during an outage and recover on their own."""
+    """Sensors are unavailable during a longer outage and recover on their own."""
     await _setup(hass, config_entry)
 
     mock_chmi.clear_requests()
     mock_chmi.get(MEASUREMENTS_URL, exc=ClientError())
     await _update(hass, freezer)
+    # The last values are kept until the third retry fails.
+    for delay in RETRY_DELAYS:
+        assert _value(hass, "ARIE_pm10") == "3.8"
+        await _update(hass, freezer, delay)
+    assert _value(hass, "ARIE_pm10") == STATE_UNAVAILABLE
+
+    # Another series of retries does not bring the old values back.
+    await _update(hass, freezer)
+    for delay in RETRY_DELAYS:
+        assert _value(hass, "ARIE_pm10") == STATE_UNAVAILABLE
+        await _update(hass, freezer, delay)
     assert _value(hass, "ARIE_pm10") == STATE_UNAVAILABLE
 
     mock_chmi.clear_requests()
     mock_chmi.get(MEASUREMENTS_URL, text=measurements_csv)
     await _update(hass, freezer)
+    assert _value(hass, "ARIE_pm10") == "3.8"
+
+
+async def test_retries(
+    hass: HomeAssistant,
+    mock_chmi: AiohttpClientMocker,
+    config_entry: MockConfigEntry,
+    measurements_csv: str,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """A failed update is repeated after 1, 2 and 3 minutes, then after 15."""
+    await _setup(hass, config_entry)
+
+    async def calls_by_minute(minutes: int) -> list[int]:
+        """Return the minutes in which the server was asked."""
+        asked = []
+        for minute in range(1, minutes + 1):
+            before = mock_chmi.call_count
+            freezer.tick(timedelta(minutes=1))
+            async_fire_time_changed(hass)
+            await hass.async_block_till_done(wait_background_tasks=True)
+            if mock_chmi.call_count > before:
+                asked.append(minute)
+        return asked
+
+    mock_chmi.clear_requests()
+    mock_chmi.get(MEASUREMENTS_URL, exc=ClientError())
+    await _update(hass, freezer)
+    assert mock_chmi.call_count == 1
+
+    # The regular update 15 minutes after the last retry starts a new series.
+    assert await calls_by_minute(27) == [1, 3, 6, 21, 22, 24, 27]
+    assert _value(hass, "ARIE_pm10") == STATE_UNAVAILABLE
+
+    # After a success the regular interval is used and the retries start over.
+    mock_chmi.clear_requests()
+    mock_chmi.get(MEASUREMENTS_URL, text=measurements_csv)
+    assert await calls_by_minute(16) == [15]
+    assert _value(hass, "ARIE_pm10") == "3.8"
+
+    mock_chmi.clear_requests()
+    mock_chmi.get(MEASUREMENTS_URL, exc=ClientError())
+    assert await calls_by_minute(15) == [14, 15]
+
+    # A retry that succeeds returns to the regular interval.
+    mock_chmi.clear_requests()
+    mock_chmi.get(MEASUREMENTS_URL, text=measurements_csv)
+    assert await calls_by_minute(17) == [2, 17]
     assert _value(hass, "ARIE_pm10") == "3.8"
 
 
